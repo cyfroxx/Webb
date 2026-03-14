@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💖 Aşk Parkı - 5 Romantik Oyun</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #ffe6f0;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            color: #d63384;
+            text-shadow: 2px 2px 4px #ffb6c1;
+        }
+        .love-buttons {
+            margin-bottom: 20px;
+        }
+        .love-btn {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            margin: 5px;
+            font-size: 16px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(255, 77, 109, 0.3);
+            transition: 0.2s;
+        }
+        .love-btn:hover {
+            background: #c9184a;
+            transform: scale(1.05);
+        }
+        .game-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(214, 51, 132, 0.2);
+            border: 2px solid #ffb3c6;
+        }
+        .game {
+            display: none;
+        }
+        .game.active {
+            display: block;
+        }
+        h2 {
+            color: #b23b6b;
+            border-bottom: 2px dashed #ff8aae;
+            padding-bottom: 10px;
+        }
+        /* Oyun içi stiller */
+        .heart {
+            font-size: 30px;
+            cursor: pointer;
+            margin: 10px;
+            display: inline-block;
+        }
+        .heart:hover {
+            transform: scale(1.2);
+        }
+        #askTestiSonuc {
+            font-size: 24px;
+            font-weight: bold;
+            color: #d63384;
+            margin-top: 15px;
+        }
+        .sozKutusu {
+            background: #fff0f5;
+            padding: 20px;
+            border-radius: 20px;
+            font-size: 22px;
+            color: #b23b6b;
+            margin: 20px 0;
+            border: 1px solid #ffb3c6;
+        }
+        #evetHayirMesaj {
+            font-size: 20px;
+            min-height: 60px;
+        }
+        #hayirButon {
+            position: relative;
+        }
+        .memory-card {
+            background: #ffb3c6;
+            border: 2px solid #d63384;
+            border-radius: 10px;
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .memory-card.flipped {
+            background: #ff4d6d;
+            color: white;
+        }
+        .memory-board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            justify-content: center;
+            max-width: 250px;
+            margin: 20px auto;
+        }
+        .kalp-topla-alani {
+            position: relative;
+            height: 200px;
+            background: #ffe6f0;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        .dusen-kalp {
+            position: absolute;
+            font-size: 24px;
+            cursor: pointer;
+            user-select: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>💕 Aşk Parkı'na Hoş Geldin 💕</h1>
+    <div class="love-buttons">
+        <button class="love-btn" onclick="switchGame('askTesti')">💘 Aşk Testi</button>
+        <button class="love-btn" onclick="switchGame('kalpTopla')">💖 Kalp Topla</button>
+        <button class="love-btn" onclick="switchGame('askSozleri')">💌 Aşk Sözleri</button>
+        <button class="love-btn" onclick="switchGame('kalpEsleme')">💞 Kalp Eşleme</button>
+        <button class="love-btn" onclick="switchGame('evetHayir')">💍 Evlenir misin?</button>
+    </div>
+
+    <div class="game-container">
+        <!-- 1. Aşk Testi -->
+        <div id="askTesti" class="game active">
+            <h2>💘 Aşk Testi</h2>
+            <p>Sevgililik hakkında 5 soru: </p>
+            <div id="askTestiSorular">
+                <p>1. Ona sürpriz yapmayı sever misin? <button class="love-btn" onclick="askTestiCevap(0,1)">Evet ❤️</button> <button class="love-btn" onclick="askTestiCevap(0,0)">Hayır 💔</button></p>
+                <p>2. Beraber gün batımı izlemek ister misin? <button class="love-btn" onclick="askTestiCevap(1,1)">Evet</button> <button class="love-btn" onclick="askTestiCevap(1,0)">Hayır</button></p>
+                <p>3. Ona şiir yazar mısın? <button class="love-btn" onclick="askTestiCevap(2,1)">Evet</button> <button class="love-btn" onclick="askTestiCevap(2,0)">Hayır</button></p>
+                <p>4. Onunla yaşlanmak ister misin? <button class="love-btn" onclick="askTestiCevap(3,1)">Evet</button> <button class="love-btn" onclick="askTestiCevap(3,0)">Hayır</button></p>
+                <p>5. Ona her gün "seni seviyorum" der misin? <button class="love-btn" onclick="askTestiCevap(4,1)">Evet</button> <button class="love-btn" onclick="askTestiCevap(4,0)">Hayır</button></p>
+            </div>
+            <div id="askTestiSonuc"></div>
+            <button class="love-btn" onclick="askTestiSifirla()">Testi Sıfırla</button>
+        </div>
+
+        <!-- 2. Kalp Toplama Oyunu -->
+        <div id="kalpTopla" class="game">
+            <h2>💖 Kalp Topla</h2>
+            <p>Düşen kalpleri topla! (Tıklamalısın)</p>
+            <div id="kalpSkor">Skor: 0</div>
+            <div class="kalp-topla-alani" id="kalpAlani" onclick="kalpTikla(event)"></div>
+            <button class="love-btn" onclick="kalpToplaBaslat()">Yeniden Başlat</button>
+        </div>
+
+        <!-- 3. Aşk Sözleri -->
+        <div id="askSozleri" class="game">
+            <h2>💌 Romantik Sözler</h2>
+            <div class="sozKutusu" id="sozKutusu">"Seni seviyorum"</div>
+            <button class="love-btn" onclick="yeniSoz()">Yeni Söz Göster</button>
+        </div>
+
+        <!-- 4. Kalp Eşleme (Hafıza) -->
+        <div id="kalpEsleme" class="game">
+            <h2>💞 Kalp Eşleme</h2>
+            <p>Aynı kalpleri bul</p>
+            <div class="memory-board" id="memoryBoard"></div>
+            <button class="love-btn" onclick="memoryOyunuBaslat()">Yeni Oyun</button>
+        </div>
+
+        <!-- 5. Evlenir misin? -->
+        <div id="evetHayir" class="game">
+            <h2>💍 Evlenir misin?</h2>
+            <div id="evetHayirMesaj" style="font-size: 24px; margin: 20px;">❤️</div>
+            <button class="love-btn" id="evetButon" onclick="evetTikla()">Evet 💍</button>
+            <button class="love-btn" id="hayirButon" onclick="hayirTikla()" onmouseover="hayirKacir()">Hayır 💔</button>
+        </div>
+    </div>
+
+    <script>
+        // ----- Oyun Geçiş Fonksiyonu -----
+        function switchGame(gameId) {
+            document.querySelectorAll('.game').forEach(g => g.classList.remove('active'));
+            document.getElementById(gameId).classList.add('active');
+            // Kalp toplama oyunu aktifse başlat, değilse durdur
+            if (gameId === 'kalpTopla') {
+                kalpToplaBaslat();
+            } else {
+                if (kalpInterval) clearInterval(kalpInterval);
+            }
+        }
+
+        // ----- 1. Aşk Testi -----
+        let askTestiCevaplar = [0,0,0,0,0];
+        function askTestiCevap(soruIndex, deger) {
+            askTestiCevaplar[soruIndex] = deger;
+            let toplam = askTestiCevaplar.reduce((a,b) => a+b, 0);
+            let yuzde = (toplam/5)*100;
+            let mesaj = "";
+            if (yuzde >= 80) mesaj = "💞 Mükemmel! Aşk dolu bir ilişkiniz var!";
+            else if (yuzde >= 60) mesaj = "💖 Oldukça iyi, biraz daha romantik olabilirsiniz.";
+            else if (yuzde >= 40) mesaj = "💔 Ortalama, üzerinde çalışmalısın.";
+            else mesaj = "😢 Aşka biraz daha şans vermelisin.";
+            document.getElementById('askTestiSonuc').innerHTML = `Aşk yüzden: %${yuzde} <br> ${mesaj}`;
+        }
+        function askTestiSifirla() {
+            askTestiCevaplar = [0,0,0,0,0];
+            document.getElementById('askTestiSonuc').innerHTML = '';
+        }
+
+        // ----- 2. Kalp Toplama Oyunu -----
+        let kalpSkor = 0;
+        let kalpInterval = null;
+        function kalpToplaBaslat() {
+            // Alanı temizle
+            document.getElementById('kalpAlani').innerHTML = '';
+            kalpSkor = 0;
+            document.getElementById('kalpSkor').innerText = 'Skor: 0';
+            if (kalpInterval) clearInterval(kalpInterval);
+            kalpInterval = setInterval(kalpOlustur, 800);
+        }
+        function kalpOlustur() {
+            let alan = document.getElementById('kalpAlani');
+            let kalp = document.createElement('div');
+            kalp.className = 'dusen-kalp';
+            kalp.innerText = '❤️';
+            kalp.style.left = Math.random() * 260 + 'px'; // max 300px genişlik
+            kalp.style.top = '0px';
+            kalp.setAttribute('onclick', 'kalpYakala(event)');
+            alan.appendChild(kalp);
+            // Animasyon yerine setInterval ile hareket
+            let hareket = setInterval(() => {
+                let top = parseInt(kalp.style.top);
+                if (top > 180) {
+                    clearInterval(hareket);
+                    kalp.remove();
+                } else {
+                    kalp.style.top = (top + 5) + 'px';
+                }
+            }, 50);
+        }
+        function kalpYakala(event) {
+            event.target.remove();
+            kalpSkor++;
+            document.getElementById('kalpSkor').innerText = 'Skor: ' + kalpSkor;
+        }
+        function kalpTikla(event) {
+            // Tıklama alanı boşlukları için
+        }
+
+        // ----- 3. Aşk Sözleri -----
+        const sozler = [
+            "Seni seviyorum, yıldızların sayısınca.",
+            "Gözlerin, gökyüzünün en parlak yıldızları.",
+            "Seninle her an bahar.",
+            "Kalp atışlarım sadece senin için.",
+            "Aşk, seni bulmaktı.",
+            "Sen benim dünyamın güneşisin.",
+            "Seni sevmek ne güzel.",
+            "Keşke her an yanımda olsan.",
+            "Seninle sonsuzluk bile az.",
+            "Bir ömür seninle."
+        ];
+        function yeniSoz() {
+            let index = Math.floor(Math.random() * sozler.length);
+            document.getElementById('sozKutusu').innerText = sozler[index];
+        }
+
+        // ----- 4. Kalp Eşleme (Hafıza) -----
+        let memoryCards = ['❤️', '🧡', '💛', '💚', '💙', '💜']; // 3 çift
+        let memoryCardsKarisik = [];
+        let memoryAcik = [];
+        let memoryEslesen = [];
+        let memoryKilitli = false;
+
+        function memoryOyunuBaslat() {
+            memoryCardsKarisik = [...memoryCards, ...memoryCards].sort(() => Math.random() - 0.5);
+            memoryAcik = [];
+            memoryEslesen = [];
+            memoryKilitli = false;
+            memoryRender();
+        }
+
+        function memoryRender() {
+            let board = document.getElementById('memoryBoard');
+            board.innerHTML = '';
+            memoryCardsKarisik.forEach((sembol, index) => {
+                let card = document.createElement('div');
+                card.className = 'memory-card';
+                if (memoryAcik.includes(index) || memoryEslesen.includes(index)) {
+                    card.classList.add('flipped');
+                    card.innerText = sembol;
+                } else {
+                    card.innerText = '❓';
+                }
+                card.onclick = () => memoryTikla(index);
+                board.appendChild(card);
+            });
+        }
+
+        function memoryTikla(index) {
+            if (memoryKilitli || memoryAcik.includes(index) || memoryEslesen.includes(index)) return;
+            if (memoryAcik.length === 2) {
+                memoryAcik = [];
+                memoryRender();
+            }
+            memoryAcik.push(index);
+            memoryRender();
+            if (memoryAcik.length === 2) {
+                let [i1, i2] = memoryAcik;
+                if (memoryCardsKarisik[i1] === memoryCardsKarisik[i2]) {
+                    memoryEslesen.push(i1, i2);
+                    memoryAcik = [];
+                    memoryRender();
+                    if (memoryEslesen.length === memoryCardsKarisik.length) {
+                        setTimeout(() => alert('💕 Tebrikler! Tüm kalpleri eşleştirdin!'), 100);
+                    }
+                } else {
+                    memoryKilitli = true;
+                    setTimeout(() => {
+                        memoryAcik = [];
+                        memoryRender();
+                        memoryKilitli = false;
+                    }, 1000);
+                }
+            }
+        }
+        memoryOyunuBaslat(); // Başlangıçta hazır
+
+        // ----- 5. Evlenir misin? (Kaçan Hayır) -----
+        function evetTikla() {
+            document.getElementById('evetHayirMesaj').innerHTML = '💍 Sonsuza kadar evet! 💍';
+        }
+        function hayirTikla() {
+            document.getElementById('evetHayirMesaj').innerHTML = '😢 Hayır mı? Üzgünüm... Ama yine de seni seviyorum.';
+        }
+        function hayirKacir() {
+            let hayirButon = document.getElementById('hayirButon');
+            let x = Math.random() * 200;
+            let y = Math.random() * 100;
+            hayirButon.style.position = 'relative';
+            hayirButon.style.left = x + 'px';
+            hayirButon.style.top = y + 'px';
+        }
+    </script>
+</body>
+</html>
